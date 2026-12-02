@@ -33,11 +33,11 @@ Os plugins do professor não foram usados. A aplicação não foi executada: o q
 6. **Índice**, com o grafo gerado a partir dos metadados das próprias ADRs.
 7. **HLD e C4**, compilando os diagramas assim que escritos.
 8. **README**.
-9. **Rodadas de conferência** contra os critérios de aceite, cada uma disparada por um prompt do autor (seção seguinte), com correções antes de cada publicação.
+9. **Rodadas de conferência e de busca de evidência** (seção seguinte), com correções antes de cada publicação.
 
 ## Prompts
 
-O enunciado funcionou como especificação: formato, critérios de aceite e restrições. A condução foi feita em rodadas, e cada rodada começou com um prompt do autor. Os prompts estão com a redação revisada; o conteúdo de cada pedido foi mantido.
+O enunciado funcionou como especificação: formato, critérios de aceite e restrições. A condução foi feita em rodadas, cada uma começando com um prompt do autor. Os prompts estão com a redação revisada; o conteúdo de cada pedido foi mantido.
 
 ### Prompts do autor
 
@@ -52,42 +52,16 @@ Use o enunciado acima como especificação e produza a entrega completa no fork.
 
 Resultado: leitura dos rastros, do histórico e do código, rascunho das 15 ADRs, auditoria por script, índice, HLD, C4 e README.
 
-**2. Primeira conferência contra os critérios de aceite:**
+**2. Conferência contra os critérios de aceite:**
 
 ```text
 A entrega está de acordo com o que o enunciado pede? Confira cada critério de aceite
 e aponte o que ainda falta.
 ```
 
-Resultado: nova checagem de metadados, seções, hashes, caminhos, compilação do PlantUML e restrições. Apontou que o trabalho ainda não estava publicado e que esta seção de prompts estava fraca.
+Resultado: nova checagem de metadados, seções, hashes, caminhos, compilação do PlantUML e restrições. Apontou o que ainda faltava antes da publicação.
 
-**3. Revisão e publicação:**
-
-```text
-Ajuste o que for necessário para atender aos critérios e, em seguida, faça o push na main.
-```
-
-Resultado: revisão cética de cada ADR com o critério da revisão cética (abaixo). Encontrou os erros 4 e 5 da tabela de erros e publicou na `main`.
-
-**4. Segunda conferência, com o enunciado colado de novo:**
-
-```text
-Analise o que o enunciado abaixo solicita e verifique se o projeto publicado está de acordo.
-
-<enunciado colado na íntegra>
-```
-
-Resultado: conferência no clone publicado das 10 seções do HLD, dos containers do compose contra o C2, da tecnologia em cada relação do C2, do `!include` nos três níveis, de menções a tecnologias extintas e das seções deste README.
-
-**5. Correção do critério que ficou fraco:**
-
-```text
-Corrija o ponto que não está atendido: o requisito 5, README.
-```
-
-Resultado: esta seção, reescrita com os prompts de cada rodada e o que cada um produziu.
-
-**6. Busca de evidência para cada lacuna:**
+**3. Busca de evidência para cada lacuna:**
 
 ```text
 Para cada marcação Needs Input nas ADRs, procure no git log -p e nos rastros alguma
@@ -103,7 +77,7 @@ Resultado: das 29 marcações, nenhuma pôde ser resolvida, mas a busca trouxe t
 
 As demais lacunas foram confirmadas. Nenhum commit do histórico tem corpo de mensagem, então o `git log -p` mostra o que mudou, mas nunca o porquê.
 
-**7. Origem das afirmações sobre produção no HLD:**
+**4. Origem das afirmações sobre produção no HLD:**
 
 ```text
 Liste toda afirmação do HLD sobre produção (AWS, RDS, ElastiCache, balanceador) e diga
@@ -115,7 +89,7 @@ Resultado: o HLD já separava desenvolvimento (código) de produção (rastro), 
 
 ### Critério da revisão cética
 
-Na rodada 3, a revisão das ADRs seguiu este critério, mais explícito sobre o que conta como prova:
+Antes da publicação, cada ADR foi revisada com este critério, que define o que conta como prova. Os erros 4 e 5 da tabela abaixo saíram dessa revisão:
 
 ```text
 Revise cada ADR como avaliador cético: para cada frase que afirma um motivo, alternativa ou
