@@ -61,15 +61,30 @@ Depois de uma interrupção durante a leitura das fontes, a retomada foi:
 CONTINUE
 ```
 
+Para a segunda rodada de conferência, a própria IA propôs o prompt abaixo ao autor:
+
+```text
+Revise cada ADR como avaliador cético: para cada frase que afirma um motivo, alternativa ou
+consequência, aponte o trecho da fonte que a sustenta. O que não tiver trecho vira Needs Input.
+```
+
+O autor autorizou os ajustes e a publicação com a mensagem a seguir, e a revisão foi feita com esse critério:
+
+```text
+ajuste o que for necessario em em seguida psuh na main
+```
+
 ## Erros da IA que foram pegos
 
-Os três apareceram nos rascunhos das ADRs e foram corrigidos antes do commit.
+Todos apareceram nas ADRs. Os três primeiros foram corrigidos antes do primeiro commit; os dois últimos, na revisão cética, antes da publicação.
 
 | Erro no rascunho | Evidência que denunciou | Correção |
 |---|---|---|
 | A ADR-009 trazia entre aspas "reinventar sessão em cima de jwt", como se fosse literal | O script que procura cada trecho entre aspas nos rastros não o encontrou. O texto em `contexto/slack/arquitetura.md` (2021-02-17 10:27) é "aí a gente reinventa sessão em cima de jwt" | Citação trocada pela literal |
 | A ADR-005 listava o `retry_after` entre os parâmetros desalinhados no problema de março de 2024 | Releitura da conversa: o problema era timeout do job (120s) contra o do worker (60s); sobre o `retry_after`, a resposta em 2024-03-12 09:58 foi "sim, já tá em 90" | Consequência reescrita, registrando que o `retry_after` já estava adequado |
 | A ADR-010 apresentava segunda instância, S3 e ElastiCache como o que a migração para a AWS "passou a tornar possível" | Nenhuma fonte liga esses fatos ao motivo ou ao ganho da migração; o anúncio de 2021-06-07 só diz que ela terminou | Texto passou a descrever apenas a sequência dos fatos, sob **Needs Input** |
+| A ADR-010 listava "Permanecer na VPS" como opção considerada | Nenhuma fonte registra essa avaliação; a única mensagem sobre a migração, de 2021-06-07, anuncia que ela terminou | Opção removida e substituída por **Needs Input** |
+| A ADR-002 apresentava como desvantagem do PostgreSQL o banco "apertado" em 2020 | A fala de 2020-02-12 em `contexto/slack/arquitetura.md` trata da carga naquela VPS e da escolha da fila, não do banco escolhido | A consequência negativa passou a **Needs Input**, com a fala citada como contexto |
 
 ## Limites conhecidos
 

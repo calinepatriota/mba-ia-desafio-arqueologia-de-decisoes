@@ -14,8 +14,7 @@ Needs Input: o problema que motivou a saída da VPS não está registrado. Há s
 ## Opções consideradas
 
 1. AWS, com banco (RDS) e Redis (ElastiCache) gerenciados.
-2. Permanecer na VPS.
-3. Needs Input: não há registro de outros provedores ou arranjos avaliados.
+2. Needs Input: nenhuma alternativa aparece nas fontes. Não há registro de que permanecer na VPS, outro provedor ou outro arranjo tenham sido avaliados.
 
 ## Decisão
 

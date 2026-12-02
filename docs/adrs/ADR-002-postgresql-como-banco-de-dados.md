@@ -23,11 +23,11 @@ Needs Input: o motivo da escolha não está registrado. "O Rafael já deixou con
 
 ### Positivas
 
-- O mesmo banco sustentou os dois modelos de isolamento entre clínicas: schemas com `search_path` ([ADR-004](ADR-004-isolamento-por-um-schema-por-clinica.md)) e depois schema único ([ADR-014](ADR-014-schema-unico-com-tenant-id-e-escopo-global.md)).
+- Observado no repositório (as fontes não o apresentam como vantagem esperada): o mesmo banco sustentou os dois modelos de isolamento entre clínicas: schemas com `search_path` ([ADR-004](ADR-004-isolamento-por-um-schema-por-clinica.md)) e depois schema único ([ADR-014](ADR-014-schema-unico-com-tenant-id-e-escopo-global.md)).
 
 ### Negativas
 
-- Em 2020 o banco "já fica apertado na VPS de tarde", o que pesou contra usar o próprio Postgres como fila ([ADR-005](ADR-005-lembretes-em-fila-redis-com-worker-dedicado.md); `contexto/slack/arquitetura.md`, 2020-02-12). A fonte fala do banco rodando naquela VPS, não do PostgreSQL em si.
+- Needs Input: as fontes não atribuem nenhuma desvantagem à escolha do PostgreSQL. Há um registro de 2020 de que o banco "já fica apertado na VPS de tarde", o que pesou contra usá-lo como fila ([ADR-005](ADR-005-lembretes-em-fila-redis-com-worker-dedicado.md); `contexto/slack/arquitetura.md`, 2020-02-12), mas a fala trata da carga naquela VPS, não da tecnologia.
 
 ## Evidências
 

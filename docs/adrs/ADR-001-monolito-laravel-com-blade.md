@@ -35,7 +35,7 @@ A opção 2 foi descartada porque ninguém do time tinha experiência real com a
 
 ## O que mudou depois sem substituir a decisão
 
-- O framework passou por upgrades (Laravel 5.8 → 6 → 8 → 9 → 10), sem mudar a forma de construir o sistema.
+- O framework passou por upgrades (Laravel 5.8 → 6 → 8 → 9 → 10), sem mudar a forma de construir o sistema (`5f57d55`, `2069974`, `9cae2ef`, `40d1dc9`).
 - `docs/ARQUITETURA.md` (2019) listava como próximos passos um app em React Native "consumindo uma API GraphQL" e "separar a agenda num microsserviço em 2020". No HEAD a agenda continua no monólito (`app/Agenda/Disponibilidade.php`). Needs Input: não há registro de discussão sobre o microsserviço nem de quando ou por que o plano foi abandonado.
 
 ## Evidências

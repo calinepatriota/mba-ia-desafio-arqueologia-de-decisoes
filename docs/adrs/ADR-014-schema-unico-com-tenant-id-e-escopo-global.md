@@ -42,7 +42,7 @@ Por que as outras foram descartadas:
 
 ### Positivas
 
-- Migration única, sem estado misto; voltou a ser `php artisan migrate`.
+- Ganho esperado na ata: migration única, sem estado misto. No repositório, voltou a ser `php artisan migrate`.
 - Menos conexões e metadados, com possibilidade de instância RDS menor (efeito colateral previsto).
 - A migração dos dados foi feita em uma janela de sábado, com contagens conferidas (`contexto/slack/arquitetura.md`, 2022-06-27).
 

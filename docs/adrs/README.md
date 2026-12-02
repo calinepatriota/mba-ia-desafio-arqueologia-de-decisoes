@@ -104,10 +104,10 @@ Critério: a regra dos 3 Es. Uma decisão só vira ADR se for **estrutural** (af
 
 ## Pendências para o time (Needs Input)
 
-Cada item está detalhado na ADR indicada.
+Cada item está detalhado na ADR indicada. O número é a quantidade de marcações.
 
 - [ADR-001](ADR-001-monolito-laravel-com-blade.md): 2
-- [ADR-002](ADR-002-postgresql-como-banco-de-dados.md): 2
+- [ADR-002](ADR-002-postgresql-como-banco-de-dados.md): 3
 - [ADR-003](ADR-003-hospedagem-em-uma-vps-unica.md): 4
 - [ADR-005](ADR-005-lembretes-em-fila-redis-com-worker-dedicado.md): 1
 - [ADR-006](ADR-006-interface-de-canal-para-lembretes.md): 1

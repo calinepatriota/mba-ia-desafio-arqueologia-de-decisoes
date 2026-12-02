@@ -29,7 +29,7 @@ Opção 1: o download usa `temporaryUrl`, que expira em poucos minutos, e o arqu
 
 - Exigiu migrar os arquivos existentes por um comando próprio e depois apagar o disco local (`220dd2e`, removido em `d7a7363`).
 - O ambiente de desenvolvimento passou a precisar de um serviço compatível com S3 (MinIO em `72295a3`; trocado por S3Mock em `23ac85a`). Needs Input: o motivo da troca não está registrado.
-- A URL assinada precisa apontar para um endereço que o navegador alcance, o que levou à configuração de endpoint público separado (`AWS_PUBLIC_ENDPOINT`).
+- Observado no código: a URL assinada precisa apontar para um endereço que o navegador alcance, o que levou à configuração de endpoint público separado (`AWS_PUBLIC_ENDPOINT`).
 
 ## Evidências
 

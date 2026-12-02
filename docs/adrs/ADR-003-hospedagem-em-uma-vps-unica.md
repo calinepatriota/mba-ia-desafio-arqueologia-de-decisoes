@@ -28,6 +28,8 @@ Needs Input: o motivo de ter escolhido uma VPS não está registrado.
 
 ### Negativas
 
+Problemas registrados no período em que a VPS vigorou. As fontes não os apresentam como desvantagens aceitas na escolha.
+
 - O disco chegou a 85% em 2020 e a limpeza de dumps antigos foi manual (`contexto/slack/arquitetura.md`, 2020-05-06 e 2020-05-11).
 - O Postgres "já fica apertado na VPS de tarde" e o SMTP do provedor ficava lento à tarde (`contexto/slack/arquitetura.md`, 2020-02-11 e 2020-02-12).
 
