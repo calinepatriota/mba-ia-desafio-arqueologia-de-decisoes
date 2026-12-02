@@ -37,7 +37,7 @@ Os plugins do professor não foram usados. A aplicação não foi executada: o q
 
 ## Prompts
 
-O enunciado funcionou como especificação: formato, critérios de aceite e restrições. A condução foi feita em rodadas, cada uma começando com um prompt do autor. Os prompts estão com a redação revisada; o conteúdo de cada pedido foi mantido.
+O enunciado funcionou como especificação: formato, critérios de aceite e restrições. A condução foi feita em rodadas, cada uma começando com um prompt do autor. Os prompts estão com a redação revisada e estruturada (papel, contexto, tarefa, regras e formato de saída); cada um descreve o que a rodada fez. Os prompts estão com a redação revisada; o conteúdo de cada pedido foi mantido.
 
 ### Prompts do autor
 
@@ -46,8 +46,23 @@ O enunciado funcionou como especificação: formato, critérios de aceite e rest
 ```text
 <enunciado do desafio colado na íntegra>
 
-O fork já está criado em https://github.com/calinepatriota/mba-ia-desafio-arqueologia-de-decisoes.
-Use o enunciado acima como especificação e produza a entrega completa no fork.
+Papel: você é arquiteto de software reconstruindo as decisões de um sistema legado.
+
+Contexto: o enunciado acima é a especificação e traz os critérios de aceite. O fork está em
+https://github.com/calinepatriota/mba-ia-desafio-arqueologia-de-decisoes. As fontes são o
+código no HEAD, o histórico completo do git e os rastros (contexto/, docs/ARQUITETURA.md e
+docs/postmortems/). Comece por contexto/LEIA-ME.md.
+
+Tarefa:
+1. Leia os rastros, depois o histórico em ordem cronológica, depois o código.
+2. Separe as decisões arquiteturais pela regra dos 3 Es (estrutural, evidente, estável).
+3. Produza as ADRs em MADR, o índice, o HLD do HEAD e o C4 dos níveis 1 a 3.
+
+Regras:
+- Todo motivo, alternativa ou consequência cita a fonte. Sem fonte, marque Needs Input
+  e diga o que falta saber.
+- Cite só hashes e caminhos que existem no histórico.
+- Não altere nada fora de docs/adrs/, docs/HLD.md, docs/c4/ e README.md.
 ```
 
 Resultado: leitura dos rastros, do histórico e do código, rascunho das 15 ADRs, auditoria por script, índice, HLD, C4 e README.
@@ -55,8 +70,13 @@ Resultado: leitura dos rastros, do histórico e do código, rascunho das 15 ADRs
 **2. Conferência contra os critérios de aceite:**
 
 ```text
-A entrega está de acordo com o que o enunciado pede? Confira cada critério de aceite
-e aponte o que ainda falta.
+Atue como o avaliador do desafio. Confira a entrega contra cada critério de aceite,
+rodando os comandos do fluxo do avaliador (git cat-file -e, git log -- <caminho>,
+git merge-base --is-ancestor, git diff --stat e plantuml -checkonly) em vez de
+responder de memória.
+
+Saída: uma tabela com critério, situação (atendido, fraco ou não atendido) e evidência,
+seguida do que ainda falta, em ordem de risco de reprovação.
 ```
 
 Resultado: nova checagem de metadados, seções, hashes, caminhos, compilação do PlantUML e restrições. Apontou o que ainda faltava antes da publicação.
@@ -65,8 +85,14 @@ Resultado: nova checagem de metadados, seções, hashes, caminhos, compilação 
 
 ```text
 Para cada marcação Needs Input nas ADRs, procure no git log -p e nos rastros alguma
-evidência que tenha passado despercebida. Mostre o trecho encontrado ou confirme que
-a lacuna continua.
+evidência que tenha passado despercebida.
+
+Classifique cada marcação como:
+- resolvida: mostre o trecho e a fonte;
+- estreitada: diga o que se descobriu e o que continua sem resposta;
+- confirmada: a lacuna continua.
+
+Regra: não preencha lacuna com inferência. Só conta trecho que afirme o fato.
 ```
 
 Resultado: das 29 marcações, nenhuma pôde ser resolvida, mas a busca trouxe três fatos:
@@ -80,9 +106,12 @@ As demais lacunas foram confirmadas. Nenhum commit do histórico tem corpo de me
 **4. Origem das afirmações sobre produção no HLD:**
 
 ```text
-Liste toda afirmação do HLD sobre produção (AWS, RDS, ElastiCache, balanceador) e diga
-se a fonte é o código ou um rastro, com data. O que vier só de rastro antigo deve
-estar marcado como tal.
+Liste cada afirmação do HLD sobre o ambiente de produção (AWS, RDS, ElastiCache,
+balanceador, bucket). Para cada uma, indique a fonte (código ou rastro) e a data
+do registro.
+
+Regra: afirmação que vem só de rastro precisa estar marcada como rastro e datada.
+Corrija as que não estiverem e liste o que foi alterado.
 ```
 
 Resultado: o HLD já separava desenvolvimento (código) de produção (rastro), mas RDS e ElastiCache estavam sem data, e o risco do `TrustProxies` supunha um balanceador ainda ativo, informação que vem só de rastros de 2021 e 2022. As duas linhas foram corrigidas.
