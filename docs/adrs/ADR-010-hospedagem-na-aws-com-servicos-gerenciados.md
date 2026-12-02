@@ -9,6 +9,8 @@
 
 A produção rodava em uma única VPS ([ADR-003](ADR-003-hospedagem-em-uma-vps-unica.md)). O registro da mudança só aparece depois de concluída: "a migração da VPS pra AWS terminou na sexta. RDS, ElastiCache, aplicação e worker rodando lá. a VPS desliga dia 30" (`contexto/slack/arquitetura.md`, 2021-06-07, uma segunda-feira; a sexta anterior é 2021-06-04).
 
+A primeira menção à AWS nas fontes é de 2020-02-12, quando o SQS foi descartado para a fila: "não vou abrir conta na aws só pra ter fila. se um dia a gente for pra lá a gente revê" (Rafael Lima, `contexto/slack/arquitetura.md`). No anúncio de 2021-06-07, Juliana Prado responde "finalmente". As duas falas mostram que a ida para a AWS era uma possibilidade antes de 2021, mas nenhuma diz por quê.
+
 Needs Input: o problema que motivou a saída da VPS não está registrado. Há sinais de aperto na VPS em 2020 (disco, Postgres à tarde), mas nenhuma fonte os liga à decisão de migrar.
 
 ## Opções consideradas

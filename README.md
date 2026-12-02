@@ -87,6 +87,32 @@ Corrija o ponto que não está atendido: o requisito 5, README.
 
 Resultado: esta seção, reescrita com os prompts de cada rodada e o que cada um produziu.
 
+**6. Busca de evidência para cada lacuna:**
+
+```text
+Para cada marcação Needs Input nas ADRs, procure no git log -p e nos rastros alguma
+evidência que tenha passado despercebida. Mostre o trecho encontrado ou confirme que
+a lacuna continua.
+```
+
+Resultado: das 29 marcações, nenhuma pôde ser resolvida, mas a busca trouxe três fatos:
+
+- o diff de `23ac85a` mostra o que a troca do MinIO pelo S3Mock eliminou (o contêiner que criava o bucket e o volume), o que estreitou a lacuna da ADR-011;
+- a primeira menção a uma ida para a AWS é de 2020-02-12, mais de um ano antes da migração, e entrou no contexto da ADR-010;
+- a ata de 2022-05-20 diz que a criptografia está em produção "desde 17/05", data posterior aos commits dos casts e do hash, e isso foi registrado na ADR-013.
+
+As demais lacunas foram confirmadas. Nenhum commit do histórico tem corpo de mensagem, então o `git log -p` mostra o que mudou, mas nunca o porquê.
+
+**7. Origem das afirmações sobre produção no HLD:**
+
+```text
+Liste toda afirmação do HLD sobre produção (AWS, RDS, ElastiCache, balanceador) e diga
+se a fonte é o código ou um rastro, com data. O que vier só de rastro antigo deve
+estar marcado como tal.
+```
+
+Resultado: o HLD já separava desenvolvimento (código) de produção (rastro), mas RDS e ElastiCache estavam sem data, e o risco do `TrustProxies` supunha um balanceador ainda ativo, informação que vem só de rastros de 2021 e 2022. As duas linhas foram corrigidas.
+
 ### Critério da revisão cética
 
 Na rodada 3, a revisão das ADRs seguiu este critério, mais explícito sobre o que conta como prova:

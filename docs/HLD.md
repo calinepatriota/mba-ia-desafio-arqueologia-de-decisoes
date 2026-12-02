@@ -43,8 +43,8 @@ flowchart LR
 |---|---|---|
 | Hospedagem | Docker Compose | AWS ([ADR-010](adrs/ADR-010-hospedagem-na-aws-com-servicos-gerenciados.md)) |
 | Web | nginx 1.27.5 + `app` | duas instâncias atrás de balanceador (2021-08-18, postmortem de 2022) |
-| Banco | `postgres:16.15-alpine` | RDS |
-| Redis | `redis:7.2.16-alpine` | ElastiCache |
+| Banco | `postgres:16.15-alpine` | RDS (2021-06-07, postmortem de 2022, atualização agendada em 2024-02-07) |
+| Redis | `redis:7.2.16-alpine` | ElastiCache (2021-06-07, postmortem de 2022) |
 | Arquivos | `adobe/s3mock:4.7.0` | S3 |
 
 Os registros de produção são de 2021 a 2024. Needs Input: topologia de produção atual.
@@ -194,7 +194,7 @@ Observações sobre o `HEAD`; não são decisões e nada foi corrigido.
 | Feriados móveis cadastrados só até 2020: de 2021 em diante não bloqueiam a agenda | `config/feriados.php` |
 | `AvisarListaEspera` só marca `avisado_em` e escreve no log; nenhuma mensagem é enviada ao paciente | `app/Listeners/AvisarListaEspera.php` |
 | Não há rota nem comando para criar clínica, usuário, profissional, serviço, disponibilidade, bloqueio ou entrada na lista de espera; só seeders. `tenants:criar` saiu em `827b1b7` | `routes/web.php`, `app/Console/Commands/`, `database/seeders/` |
-| `TrustProxies` deixou de confiar nos proxies no upgrade `40d1dc9` (antes `'*'`, definido em `69b2887`); atrás de balanceador, IP e esquema podem sair errados | `app/Http/Middleware/TrustProxies.php` |
+| `TrustProxies` deixou de confiar nos proxies no upgrade `40d1dc9` (antes `'*'`, definido em `69b2887`); se produção ainda estiver atrás de balanceador **(rastro, 2021-08 e 2022-04)**, IP e esquema podem sair errados | `app/Http/Middleware/TrustProxies.php` |
 | `tenant_id` é anulável em sete tabelas de clínica: um registro criado sem contexto pode ficar sem clínica | `database/migrations/2022_06_09_162000_add_tenant_id_to_tabelas_da_clinica.php`, `app/Tenancy/BelongsToTenant.php` |
 | `/health` não verifica banco, Redis nem S3 | `routes/web.php` |
 | Com driver `log`, telefone e mensagem do paciente vão para o log | `app/Lembretes/Canais/LogCanal.php` |

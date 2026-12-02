@@ -18,6 +18,8 @@ A equipe avaliava juntar os dados de todas as clínicas, o que retiraria a prote
 
 Opção 2, feita antes de mexer na estrutura do banco. O CTO aceitou em 2022-05-04: "Vamos fazer a criptografia de CPF e notas clínicas antes de qualquer unificação, com o hash para a busca por CPF do jeito que você descreveu".
 
+Sobre as datas: a ata de 2022-05-20 diz que os casts e o `cpf_hash` "já estão em produção desde 17/05". Os commits são anteriores: casts em `1be1d22` (2022-05-10) e hash em `98ff77d` (2022-05-12); o de 2022-05-17 é o comando de conversão (`1896d92`). As duas fontes são compatíveis se tudo foi publicado junto em 17/05, mas o repositório não registra a data de deploy.
+
 Implementação: `cpf` e `notas_clinicas` com o cast `encrypted` do Laravel; coluna `cpf_hash` com HMAC-SHA256 e chave própria (`CPF_HASH_KEY`).
 
 A criptografia de disco foi considerada insuficiente porque protege contra roubo de disco ou backup, não contra acesso pela aplicação ou consulta mal escrita. A opção 3 foi desaconselhada pela DPO.
