@@ -33,45 +33,63 @@ Os plugins do professor não foram usados. A aplicação não foi executada: o q
 6. **Índice**, com o grafo gerado a partir dos metadados das próprias ADRs.
 7. **HLD e C4**, compilando os diagramas assim que escritos.
 8. **README**.
+9. **Rodadas de conferência** contra os critérios de aceite, cada uma disparada por um prompt do autor (seção seguinte), com correções antes de cada publicação.
 
 ## Prompts
 
-A condução foi curta. O prompt de abertura foi o enunciado do desafio, colado na íntegra, seguido de:
+O enunciado funcionou como especificação: formato, critérios de aceite e restrições. A condução foi feita em rodadas, e cada rodada começou com um pedido do autor. Os textos abaixo estão como foram enviados, sem correção de digitação.
+
+### Prompts escritos pelo autor
+
+**1. Abertura.** O enunciado foi colado na íntegra e adaptado como especificação, com o fork indicado no fim:
 
 ```text
+<enunciado do desafio colado na íntegra>
+
 fork ja feito https://github.com/calinepatriota/mba-ia-desafio-arqueologia-de-decisoes
 ```
 
-O enunciado funcionou como especificação: formato, critérios de aceite e restrições. Trechos dele que mais orientaram a IA:
+Resultado: leitura dos rastros, do histórico e do código, rascunho das 15 ADRs, auditoria por script, índice, HLD, C4 e README.
+
+**2. Primeira conferência contra os critérios de aceite:**
 
 ```text
-O desafio cabe em uma frase: reconstruir, a partir do código, do histórico do git e de rastros
-incompletos, as decisões arquiteturais da Horalis e o retrato da arquitetura de hoje, sem
-inventar nada.
+esta de acordo com o que foi pedido?
 ```
+
+Resultado: nova checagem de metadados, seções, hashes, caminhos, compilação do PlantUML e restrições. Apontou que o trabalho ainda não estava publicado e que esta seção de prompts estava fraca.
+
+**3. Revisão e publicação:**
 
 ```text
-Por último, a IA vai ser rápida e convincente. Toda vez que ela afirmar o porquê de uma decisão,
-pergunte de onde saiu. Se a resposta for um palpite, você acabou de achar um Needs Input.
+ajuste o que for necessario em em seguida psuh na main
 ```
 
-Depois de uma interrupção durante a leitura das fontes, a retomada foi:
+Resultado: revisão cética de cada ADR com o critério do prompt refinado (abaixo). Encontrou os erros 4 e 5 da tabela de erros e publicou na `main`.
+
+**4. Segunda conferência, com o enunciado colado de novo:**
 
 ```text
-CONTINUE
+analise o que foi solicitado <enunciado colado> e veja se esta de acordo
 ```
 
-Para a segunda rodada de conferência, a própria IA propôs o prompt abaixo ao autor:
+Resultado: conferência no clone publicado das 10 seções do HLD, dos containers do compose contra o C2, da tecnologia em cada relação do C2, do `!include` nos três níveis, de menções a tecnologias extintas e das seções deste README.
+
+**5. Correção do critério que ficou fraco:**
+
+```text
+ajuste o ponto que esta incorreto Requisito: 5. README
+```
+
+Resultado: esta seção, reescrita com os prompts reais e o que cada um produziu.
+
+### Prompt refinado com a IA
+
+Na rodada 3, o pedido do autor foi transformado com a IA no critério abaixo, mais explícito sobre o que conta como prova. O autor o adotou e a revisão foi feita com ele:
 
 ```text
 Revise cada ADR como avaliador cético: para cada frase que afirma um motivo, alternativa ou
 consequência, aponte o trecho da fonte que a sustenta. O que não tiver trecho vira Needs Input.
-```
-
-O autor autorizou os ajustes e a publicação com a mensagem a seguir, e a revisão foi feita com esse critério:
-
-```text
-ajuste o que for necessario em em seguida psuh na main
 ```
 
 ## Erros da IA que foram pegos
