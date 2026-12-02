@@ -1,0 +1,44 @@
+@startuml horalis-c2
+!include <C4/C4_Container>
+
+title Horalis - C2 Containers (estado atual, conforme docker-compose.yml)
+
+Person(equipe, "Equipe da clínica", "Recepção, profissionais e administradores")
+Person(paciente, "Paciente")
+System_Ext(app_pac, "App do paciente", "Aplicativo móvel")
+System_Ext(whatsapp, "WhatsApp Cloud API (Meta)")
+System_Ext(twilio, "Twilio")
+System_Ext(sentry, "Sentry")
+
+System_Boundary(horalis, "Horalis") {
+  Container(nginx, "Servidor web", "nginx 1.27", "Entrada HTTP, arquivos estáticos, gzip")
+  Container(app, "Aplicação", "PHP 8.2 FPM, Laravel 10", "Painel Blade e API /api/v1")
+  Container(worker, "Worker", "PHP 8.2, artisan queue:work", "Consome as filas notificacoes e default")
+  Container(scheduler, "Agendador", "PHP 8.2, artisan schedule:work", "Enfileira lembretes a cada 10 minutos")
+  ContainerDb(postgres, "Banco de dados", "PostgreSQL 16", "Schema único com tenant_id")
+  ContainerDb(redis, "Redis", "Redis 7.2", "Filas, cache, locks e sessões")
+  ContainerDb(s3, "Armazenamento de anexos", "S3 (S3Mock em desenvolvimento)", "Bucket horalis-anexos")
+}
+
+Rel(equipe, nginx, "Usa o painel", "HTTP")
+Rel(paciente, app_pac, "Usa")
+Rel(app_pac, nginx, "Chama a API", "HTTP/JSON, token Bearer")
+Rel(nginx, app, "Encaminha PHP", "FastCGI, porta 9000")
+Rel(app, postgres, "Lê e grava", "SQL, protocolo PostgreSQL")
+Rel(app, redis, "Sessões e cache", "RESP (predis)")
+Rel(app, s3, "Grava anexos", "API S3 sobre HTTP(S)")
+Rel(equipe, s3, "Baixa anexo por URL pré-assinada", "HTTP(S)")
+Rel(scheduler, postgres, "Busca agendamentos", "SQL, protocolo PostgreSQL")
+Rel(scheduler, redis, "Cria lock e enfileira job", "RESP (predis)")
+Rel(worker, redis, "Consome jobs", "RESP (predis)")
+Rel(worker, postgres, "Lê e marca lembrete enviado", "SQL, protocolo PostgreSQL")
+Rel(worker, whatsapp, "Envia template", "HTTPS/JSON")
+Rel(worker, twilio, "Envia SMS", "HTTPS, form-urlencoded")
+Rel(whatsapp, paciente, "Entrega lembrete", "WhatsApp")
+Rel(twilio, paciente, "Entrega lembrete", "SMS")
+Rel(app, sentry, "Reporta erros", "HTTPS")
+Rel(worker, sentry, "Reporta erros", "HTTPS")
+Rel(scheduler, sentry, "Reporta erros", "HTTPS")
+
+SHOW_LEGEND()
+@enduml

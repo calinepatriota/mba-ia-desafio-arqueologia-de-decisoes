@@ -1,0 +1,83 @@
+@startuml horalis-c3
+!include <C4/C4_Component>
+
+title Horalis - C3 Componentes do container Aplicação (estado atual)
+
+Person(equipe, "Equipe da clínica")
+System_Ext(app_pac, "App do paciente")
+Container(nginx, "Servidor web", "nginx")
+ContainerDb(postgres, "Banco de dados", "PostgreSQL 16")
+ContainerDb(redis, "Redis", "Redis 7.2")
+ContainerDb(s3, "Armazenamento de anexos", "S3")
+System_Ext(sentry, "Sentry")
+System_Ext(whatsapp, "WhatsApp Cloud API (Meta)")
+System_Ext(twilio, "Twilio")
+
+Container_Boundary(app, "Aplicação (PHP-FPM, Laravel)") {
+  Component(painel, "Controllers do painel", "Laravel + Blade", "Agenda, agendamentos, pacientes, anexos, profissionais, lista de espera")
+  Component(api, "API v1", "Controllers e Resources", "Horários e agendamentos do paciente")
+  Component(auth_web, "Login do painel", "Sessão Laravel", "Autentica a equipe")
+  Component(auth_api, "Autenticação do app", "AuthController + Sanctum", "Emite e valida tokens")
+  Component(tenancy, "Tenancy", "IdentificarTenant, TenantContext, TenantScope", "Define a clínica e filtra os models")
+  Component(disp, "Disponibilidade", "App\\Agenda", "Horários livres, conflitos, bloqueios, feriados")
+  Component(anexos, "Armazenamento de anexos", "App\\Anexos", "Upload e URL temporária")
+  Component(models, "Models", "Eloquent", "Entidades; criptografia de CPF e notas")
+  Component(hash, "HashCpf", "HMAC-SHA256", "Busca e unicidade por CPF")
+  Component(eventos, "Eventos de status", "Event + Listeners", "Log e marcação da lista de espera")
+  Component(erros, "Tratamento de erros", "Exception Handler", "Encaminha ao Sentry")
+}
+
+Container_Boundary(sched, "Agendador (mesmo código, container scheduler)") {
+  Component(enfileirar, "lembretes:enfileirar", "Comando artisan", "Seleciona lembretes por clínica, a cada 10 min")
+}
+
+Container_Boundary(wrk, "Worker (mesmo código, container worker)") {
+  Component(job, "EnviarLembreteAgendamento", "Job na fila notificacoes", "Monta a mensagem e marca o envio")
+  Component(canais, "Canais de lembrete", "CanalLembrete, FabricaDeCanais, CanalComFallback", "WhatsApp primeiro, SMS de fallback; driver log opcional")
+  Component(wa_canal, "WhatsAppCloud", "CanalLembrete", "Envia template")
+  Component(sms_canal, "SmsTwilio", "CanalLembrete", "Envia SMS")
+}
+
+Rel(enfileirar, postgres, "Consulta agendamentos", "SQL")
+Rel(enfileirar, redis, "Lock e enfileiramento", "RESP")
+Rel(job, redis, "Consumido da fila", "RESP")
+Rel(job, postgres, "Lê e grava agendamento", "SQL")
+Rel(job, canais, "Envia lembrete")
+Rel(canais, wa_canal, "Tenta primeiro")
+Rel(canais, sms_canal, "Fallback")
+Rel(wa_canal, whatsapp, "Template", "HTTPS/JSON")
+Rel(sms_canal, twilio, "Mensagem", "HTTPS")
+
+Rel(equipe, nginx, "Usa o painel", "HTTP")
+Rel(app_pac, nginx, "Chama a API", "HTTP/JSON")
+Rel(nginx, auth_web, "/login, /logout", "FastCGI")
+Rel(nginx, painel, "Rotas web", "FastCGI")
+Rel(nginx, auth_api, "/api/v1/auth/token", "FastCGI")
+Rel(nginx, api, "/api/v1", "FastCGI")
+
+Rel(painel, tenancy, "Passa pelo middleware tenant")
+Rel(api, auth_api, "Protegida por auth:sanctum")
+Rel(api, tenancy, "Passa pelo middleware tenant")
+Rel(auth_api, tenancy, "Define a clínica no login")
+Rel(painel, disp, "Valida bloqueio e conflito")
+Rel(api, disp, "Calcula horários livres")
+Rel(painel, anexos, "Envia e baixa anexos")
+Rel(painel, hash, "Busca paciente por CPF")
+Rel(painel, models, "Usa")
+Rel(api, models, "Usa")
+Rel(disp, models, "Consulta")
+Rel(anexos, models, "Registra anexo")
+Rel(auth_web, models, "Verifica usuário")
+Rel(auth_api, models, "Verifica paciente")
+Rel(models, tenancy, "Aplica escopo global")
+Rel(models, hash, "Gera cpf_hash ao salvar")
+Rel(models, eventos, "Dispara mudança de status")
+Rel(eventos, models, "Marca lista de espera")
+
+Rel(models, postgres, "Lê e grava", "SQL")
+Rel(auth_web, redis, "Sessão", "RESP")
+Rel(anexos, s3, "Grava objeto e assina URL", "API S3")
+Rel(erros, sentry, "Envia exceções", "HTTPS")
+
+SHOW_LEGEND()
+@enduml
